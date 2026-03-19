@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fadel 20 ans · DAF forever</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: #f5f5f5;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* noir profond, or élégant, blanc pur */
+    :root {
+      --black: #0a0a0a;
+      --gold: #D4AF37;
+      --gold-light: #f5e7b2;
+      --white: #ffffff;
+      --gray: #aaaaaa;
+    }
+
+    /* scroll fluide partout */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* animations fade-in au scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* délais pour les enfants */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    section {
+      min-height: 100vh;
+      padding: 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: radial-gradient(circle at 30% 30%, #1f1f1f, var(--black));
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.02) 0px, rgba(212, 175, 55, 0.02) 20px, transparent 20px, transparent 40px);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 15vw, 6rem);
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero .sous-titre {
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero .sous-titre span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 2px;
+      transition: all 0.3s ease;
+      border-radius: 40px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--black);
+      box-shadow: 0 0 30px var(--gold);
+      transform: scale(1.05);
+    }
+
+    /* ===== SECTION HISTOIRE ===== */
+    .histoire {
+      background: linear-gradient(145deg, #111111 0%, #1a1a1a 100%);
+    }
+
+    .histoire-texte {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: #e0e0e0;
+      font-weight: 300;
+      background: rgba(10, 10, 10, 0.5);
+      padding: 2.5rem;
+      border-radius: 30px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .histoire-texte p {
+      margin-bottom: 1.2rem;
+    }
+
+    .histoire-texte p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ===== SECTION DAF ===== */
+    .daf {
+      background: #0c0c0c;
+    }
+
+    .daf h2 {
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: 8px;
+    }
+
+    .daf-sub {
+      font-size: 1.5rem;
+      color: var(--white);
+      max-width: 700px;
+      margin: 2rem auto;
+      text-align: center;
+      background: rgba(212, 175, 55, 0.05);
+      padding: 2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .daf-names {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+
+    .name-card {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--white);
+      background: #1a1a1a;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+      transition: all 0.4s;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .name-card:hover {
+      transform: scale(1.07) translateY(-8px);
+      border-color: white;
+      box-shadow: 0 0 40px var(--gold);
+    }
+
+    .name-card:nth-child(2) { animation-delay: 0.3s; }
+    .name-card:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* ===== PHOTO FADEL ===== */
+    .photo-section {
+      background: #111;
+    }
+
+    .photo-frame {
+      max-width: 600px;
+      width: 90%;
+      margin: 0 auto;
+      border: 6px solid var(--gold);
+      padding: 10px;
+      background: #1a1a1a;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.7), 0 0 0 2px rgba(212, 175, 55, 0.3) inset;
+      transition: transform 0.4s, box-shadow 0.4s;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.02);
+      box-shadow: 0 40px 70px rgba(212, 175, 55, 0.3);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      transition: transform 0.6s;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-caption {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    /* ===== MUSIQUE ===== */
+    .musique {
+      background: linear-gradient(145deg, #0f0f0f, #080808);
+    }
+
+    .music-card {
+      background: rgba(20, 20, 20, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold);
+      border-radius: 60px;
+      padding: 3rem 2rem;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    }
+
+    .music-card h3 {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .music-card p {
+      color: #ccc;
+      margin-bottom: 2rem;
+      font-size: 1.2rem;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin: 2rem 0;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+      border-radius: 40px;
+      background: var(--black);
+      border: 1px solid var(--gold);
+    }
+
+    audio::-webkit-media-controls-panel {
+      background: #1e1e1e;
+    }
+
+    .music-note {
+      font-size: 3rem;
+      color: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; text-shadow: 0 0 5px gold; }
+      50% { opacity: 1; text-shadow: 0 0 20px gold; }
+      100% { opacity: 0.6; text-shadow: 0 0 5px gold; }
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      min-height: auto;
+      padding: 2rem;
+      background: #050505;
+      text-align: center;
+      color: var(--gray);
+      border-top: 1px solid #222;
+    }
+
+    /* responsive */
+    @media (max-width: 680px) {
+      section { padding: 3rem 1rem; }
+      .histoire-texte { font-size: 1.1rem; padding: 1.5rem; }
+      .daf h2 { font-size: 3.5rem; }
+      .name-card { width: 150px; height: 150px; font-size: 2rem; }
+      .btn { padding: 0.8rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1 class="fade-in visible">Happy Birthday Fadel 🎉</h1>
+      <p class="sous-titre fade-in visible delay-1"><span>20 years</span> – DAF Forever</p>
+      <a href="#histoire" class="btn fade-in visible delay-2">Découvrir</a>
+    </div>
+  </section>
+
+  <!-- SECTION NOTRE HISTOIRE -->
+  <section class="histoire" id="histoire">
+    <div class="container">
+      <div class="histoire-texte fade-in">
+        <p>Au début à Protégé, tu étais quelqu’un de calme mais impressionnant par ton travail.</p>
+        <p>On s’est rapprochés grâce à un ami en commun… mais avec le temps, j’ai compris que tu étais bien plus que ça : un vrai ami.</p>
+        <p>Après le bac, on est devenus très proches. On a partagé beaucoup de moments, nos sorties à la plage, nos délires…</p>
+        <p>Et aujourd’hui, notre amitié est toujours aussi forte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION DAF -->
+  <section class="daf" id="daf">
+    <div class="container">
+      <h2 class="fade-in">DAF</h2>
+      <div class="daf-sub fade-in delay-1">
+        DAF signifie Deo – Abdel – Fadel.<br>
+        Plus qu’un groupe d’amis, c’est une famille.<br>
+        Une connexion basée sur la loyauté, les moments partagés et le respect.
+      </div>
+      <div class="daf-names">
+        <div class="name-card fade-in delay-1">Deo</div>
+        <div class="name-card fade-in delay-2">Abdel</div>
+        <div class="name-card fade-in delay-3">Fadel</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION PHOTO DE FADEL -->
+  <section class="photo-section" id="photo">
+    <div class="container">
+      <div class="photo-frame fade-in">
+        <!-- Grande photo de Fadel (placeholder avec message) -->
+        <img src="photo_2026-03-19_20-32-30.jpg" alt="Fadel - 20 ans">
+      </div>
+      <p class="photo-caption fade-in delay-1">✨ 20 printemps, l'élégance faite homme ✨</p>
+    </div>
+  </section>
+
+  <!-- SECTION MUSIQUE -->
+  <section class="musique" id="musique">
+    <div class="container">
+      <div class="music-card fade-in">
+        <div class="music-note">🎵</div>
+        <h3>Une dédicace spéciale pour toi</h3>
+        <p>Afrobeats · DAF family</p>
+        <!-- Lecteur audio stylisé (fichier externe ou silence) -->
+        <div class="audio-player">
+          <audio controls loop>
+            <source src="HBD my Bro Fadel.mp3" type="audio/mpeg">
+            Ton navigateur ne supporte pas l'audio.
+          </audio>
+        </div>
+        <p style="font-size: 0.9rem; color:#777;"><i class="fa-regular fa-heart" style="color: var(--gold);"></i>  Pour Fadel, avec tout le cœur du trio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- petit footer -->
+  <section class="footer">
+    <p>DAF · 20 mars · 20 ans d’excellence <br> <span style="color: var(--gold);"> Deo & Abdel ❤️ Fadel</span></p>
+  </section>
+
+  <!-- Script pour animations au scroll -->
+  <script>
+    (function() {
+      // Sélectionne tous les éléments avec la classe 'fade-in'
+      const faders = document.querySelectorAll('.fade-in');
+
+      // options de l'observateur (seuil à 0.2)
+      const appearOptions = {
+        threshold: 0.2,
+        rootMargin: "0px 0px -30px 0px"
+      };
+
+      const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          // on peut arrêter d'observer une fois visible (optionnel)
+          // observer.unobserve(entry.target);
+        });
+      }, appearOptions);
+
+      faders.forEach(fader => {
+        // si l'élément est déjà dans la fenêtre au chargement, on le marque visible directement
+        // (hero déjà visible grâce à la classe manuelle, mais pour éviter le flash)
+        if (fader.getBoundingClientRect().top < window.innerHeight - 100) {
+          fader.classList.add('visible');
+        } else {
+          fader.classList.remove('visible'); // on repart de zéro
+        }
+        appearOnScroll.observe(fader);
+      });
+
+      // Pour la hero, on force visible (déjà fait en html). Mais le scroll peut interférer ?
+      // On s'assure que les .fade-in de hero le restent
+      document.querySelectorAll('.hero .fade-in').forEach(el => el.classList.add('visible'));
+    })();
+  </script>
+
+  <!-- petit plus: hover gold sur tous les boutons, et lien découverte smooth -->
+  <style>
+    /* ornement */
+    .btn, .name-card, .photo-frame {
+      cursor: pointer;
+    }
+    /* pour rendre le placeholder image plus élégant */
+    img[alt*="FADEL"] {
+      object-fit: cover;
+      background: #1a1a1a;
+    }
+    /* style défilement */
+    ::-webkit-scrollbar { width: 10px; background: #111; }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; border: 2px solid #111; }
+  </style>
+</body>
+</html>
